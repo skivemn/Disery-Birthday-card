@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday bibi ko </title>
+
+<style>
+  :root{
+    --accent:#ffd36b; /* gold accent */
+    --muted:#bdb8ff;
+    --bg1:#060610;
+    --bg2:#1a072b;
+    --glass: rgba(255,255,255,0.04);
+  }
+
+  /* Basic page */
+  html,body{height:100%;margin:0;font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+  body{
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(30,16,60,0.6), transparent 10%),
+                linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 60%);
+    color:#f5f5f7;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  /* Center card */
+  .card{
+    width:min(980px,94vw);
+    height:min(640px,88vh);
+    border-radius:18px;
+    padding:28px;
+    backdrop-filter: blur(6px) saturate(120%);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow: 0 10px 30px rgba(2,2,8,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+    position:relative;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.04);
+  }
+
+  /* Header text */
+  .title{
+    text-align:left;
+    margin:8px 0 14px 16px;
+  }
+  .title h1{
+    margin:0;font-size:52px;letter-spacing:1px;
+    color: #fff;
+    text-shadow: 0 8px 30px rgba(75,30,120,0.35), 0 0 10px rgba(255,211,107,0.06);
+  }
+  .title h2{
+    margin:6px 0 0 0;font-weight:600;color:var(--muted);
+    font-size:22px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+  }
+
+  /* Left panel: message + controls */
+  .left{
+    position:absolute; left:28px; top:110px; bottom:28px; width:48%;
+    display:flex; flex-direction:column; gap:18px;
+  }
+
+  .panel{
+    flex:1;
+    border-radius:14px;
+    padding:18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.016), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.03);
+    box-shadow: 0 6px 18px rgba(10,6,24,0.45);
+    overflow:hidden;
+  }
+
+  .message{
+    font-size:18px; line-height:1.5; color:#ffffff;
+  }
+
+  /* Buttons */
+  .controls{ display:flex; gap:12px; margin-top:10px; flex-wrap:wrap; }
+  .btn{
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    color: #fff; border:1px solid rgba(255,255,255,0.05);
+    padding:10px 14px; border-radius:12px; cursor:pointer; font-weight:600; letter-spacing:0.2px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.6);
+  }
+  .btn.secondary{ color:var(--accent); border-color: rgba(255,211,107,0.12); }
+  .btn:active{ transform:translateY(1px); }
+
+  /* Right side: visual area */
+  .right{
+    position:absolute; right:28px; top:110px; bottom:28px; width:48%;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  /* Cake (kawaii animated CSS "GIF") */
+  .cake-wrap{
+    width:260px; height:260px; position:relative; display:flex; align-items:center; justify-content:center;
+    transform-origin:center;
+    animation: cake-bob 2.6s ease-in-out infinite;
+  }
+
+  @keyframes cake-bob{
+    0%{ transform: translateY(0) }
+    50%{ transform: translateY(-10px) scale(1.02) }
+    100%{ transform: translateY(0) }
+  }
+
+  .cake{
+    width:200px;height:150px;border-radius:18px;background:linear-gradient(180deg,#ffdfe9,#ffb3d1);
+    position:relative;border:4px solid rgba(255,255,255,0.06); box-shadow: 0 8px 30px rgba(25,6,40,0.6);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+  }
+
+  .cake .cream{
+    width:90%;height:46px;background:linear-gradient(180deg,#fff,#ffeefe);
+    border-radius:16px;margin-top:-28px; box-shadow: inset 0 6px 14px rgba(0,0,0,0.06);
+    position:relative; overflow:visible;
+  }
+
+  /* cute eyes & mouth */
+  .face{
+    margin-top:10px;display:flex;gap:18px;align-items:center;
+  }
+  .eye{
+    width:20px;height:20px;border-radius:50%;background:#111;box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+    position:relative; overflow:visible;
+  }
+  .eye::after{
+    content:"";position:absolute;left:5px;top:4px;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.9);
+  }
+  .mouth{ height:8px;border-radius:8px;background:rgba(0,0,0,0.7); width:30px; margin-top:10px; }
+
+  /* sprinkles */
+  .sprinkle{ width:8px;height:4px;border-radius:4px;position:absolute;transform:rotate(20deg); }
+  .s1{ background:#ff6b9a; left:32%; top:18%; }
+  .s2{ background:#6bd3ff; left:55%; top:8%; transform:rotate(-30deg);}
+  .s3{ background:#ffd36b; left:70%; top:30%; transform:rotate(10deg);}
+  .s4{ background:#c7b3ff; left:20%; top:34%; transform:rotate(-10deg);}
+
+  /* candle */
+  .candle{ position:absolute; top:-34px; width:18px;height:36px;background:linear-gradient(180deg,#fff2f9,#ffd9ee); border-radius:6px; left:50%; transform:translateX(-50%);}
+  .flame{
+    position:absolute; top:-24px; left:50%; transform:translateX(-50%) rotate(-10deg);
+    width:18px;height:22px;border-radius:50% 50% 50% 50%; background: radial-gradient(circle at 40% 30%, #fff3b0 0%, #ffb347 40%, #ff6b6b 80%);
+    filter:drop-shadow(0 6px 18px rgba(255,120,140,0.28));
+    animation: flame-flicker 0.18s infinite alternate;
+  }
+  @keyframes flame-flicker{
+    from{ transform: translateX(-50%) scaleY(1) rotate(-10deg) }
+    to{ transform: translateX(-50%) scaleY(1.08) rotate(-8deg) }
+  }
+
+  /* blinking eyes */
+  @keyframes blink{
+    0%, 95% { transform: scaleY(1) }
+    97%, 100% { transform: scaleY(0.08) }
+  }
+  .eye{ animation: blink 5s infinite; transform-origin:center; }
+
+  /* butterflies (floating) */
+  .butterfly{
+    position:fixed; width:60px; height:60px; pointer-events:none; z-index:30;
+    transform-origin:center;
+    filter:drop-shadow(0 8px 20px rgba(0,0,0,0.6));
+  }
+
+  .butterfly svg{ width:100%; height:100%; display:block; }
+
+  /* a soft glow behind scene */
+  .glow{
+    position:absolute; right:12%; bottom:10%; width:520px; height:520px; border-radius:50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,200,120,0.06), transparent 30%),
+                radial-gradient(circle at 70% 70%, rgba(120,90,255,0.05), transparent 30%);
+    pointer-events:none;
+    z-index:1;
+  }
+
+  /* anime character */
+  .anime{
+    position:absolute; right:10px; bottom:10px; width:300px; pointer-events:none; z-index:40;
+    filter: drop-shadow(0 18px 50px rgba(0,0,0,0.7));
+  }
+
+  /* fireworks canvas */
+  #fw{ position:absolute; inset:0; z-index:5; pointer-events:none; }
+
+  /* popup modal */
+  .modal{
+    position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); min-width:320px;
+    background: linear-gradient(180deg, rgba(10, 4, 4, 0.986), rgba(10, 2, 2, 0.925));
+    border-radius:12px; padding:18px; border:1px solid rgba(255,255,255,0.04);
+    box-shadow: 0 30px 80px rgba(128, 3, 139, 0.7); z-index:60; display:none;
+  }
+  .modal h3{ margin:0 0 8px 0; color:var(--accent) }
+
+  /* small top-right controls */
+  .top-controls{ position:absolute; right:18px; top:18px; display:flex; gap:10px; z-index:60; }
+  .small-btn{ padding:8px 10px; border-radius:10px; font-weight:600; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.03); color:#fff; cursor:pointer; }
+
+  /* responsive */
+  @media (max-width:900px){
+    .left, .right{ position:static; width:100%; top:auto; bottom:auto; }
+    .card{ height:auto; padding:18px; border-radius:12px; }
+    .right{ margin-top:18px; display:flex; justify-content:center; }
+    .anime{ display:none; }
+    .title h1{ font-size:36px; }
+  }
+</style>
+</head>
+
+<body>
+  <div class="card" role="main" aria-label="Birthday celebration">
+    <div class="top-controls">
+      <button id="playBtn" class="small-btn">Play Music</button>
+      <button id="fireBtn" class="small-btn">Toggle Fireworks</button>
+      <button id="openMsg" class="small-btn">Open Message</button>
+    </div>
+
+    <div class="title">
+      <h1>Happy Birthday </h1>
+      <h2>— 🎉 <span id="birthdayName">DISERY</span> —</h2>
+    </div>
+
+    <div class="left">
+      <div class="panel" aria-hidden="false">
+        <div class="message" id="mainMsg">
+          <br> 
+          <strong>To the most beautiful girl</strong>
+          <p style="margin-top:12px;">
+           I wish you a day filled with laughter, joy, and endless happiness. May all your dreams come true, and I can't wait to be with you and create even more beautiful memories together. 
+          </p>
+
+          <div style="margin-top:12px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button class="btn" id="openPopup">💌 Read a Secret Message</button>
+            <button class="btn secondary" id="sparkleConfetti">✨ Confetti</button>
+            <button class="btn" id="toggleButterflies">🦋 Pause Butterflies</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:12px"></div>
+
+      <div style="display:flex; gap:12px; align-items:center;">
+        <div style="width:86px; text-align:center;">
+          
+        </div>
+        <div style="flex:1; color:var(--muted); font-size:14px;">
+
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <!-- Kawaii cake (CSS animated "GIF") -->
+      <div class="cake-wrap" aria-hidden="true">
+        <div class="cake" role="img" aria-label="Kawaii birthday cake">
+          <div class="cream">
+            <div class="sprinkle s1"></div>
+            <div class="sprinkle s2"></div>
+            <div class="sprinkle s3"></div>
+            <div class="sprinkle s4"></div>
+          </div>
+
+          <div class="face">
+            <div class="eye"></div>
+            <div class="eye"></div>
+          </div>
+          <div class="mouth"></div>
+
+          <div class="candle">
+            <div class="flame"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- decorative glow -->
+    <div class="glow" aria-hidden="true"></div>
+
+
+    <!-- fireworks canvas -->
+    <canvas id="fw"></canvas>
+
+    <!-- butterflies container (sprites added by JS) -->
+    <div id="butterContainer" aria-hidden="true"></div>
+
+    <!-- confetti container -->
+    <div id="confetti" aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; z-index:40;"></div>
+
+  </div>
+
+  <!-- Modal / Secret Message -->
+  <div class="modal" id="modal">
+    <h3>💖 A Secret Message</h3>
+    <p style="margin-top:6px;">Happy birthday bibi ko, Remember that I’m always here for you, to support you, to cheer for you, and to love you and also, mag iingat ka palagi at wag papagutom, okay? 💞
+
+Happy Birthday, bibi ko! 🎂✨
+
+I Love you,
+[Kim] 💖 </p>
+    <div style="margin-top:12px; text-align:right;">
+      <button class="btn" id="closeModal">Close</button>
+    </div>
+  </div>
+
+  <!-- Audio: romantic placeholder. Replace src with your MP3 if desired -->
+  <audio id="bgm" loop preload="auto">
+    <!-- Example romantic instrumental - replace with your own if you prefer -->
+    <source src="music.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+<script>
+/* -------------------------
+   Simple utilities
+   ------------------------- */
+const $ = (s) => document.querySelector(s);
+const create = (t,attrs={})=>{
+  const el = document.createElement(t);
+  for(const k in attrs) el.setAttribute(k, attrs[k]);
+  return el;
+};
+
+/* -------------------------
+   Name (you can modify programmatically)
+   ------------------------- */
+document.getElementById('birthdayName').textContent = "Disery";
+
+/* -------------------------
+   Modal
+   ------------------------- */
+$('#openPopup').addEventListener('click', () => { showModal(); });
+$('#openMsg').addEventListener('click', () => { showModal(); });
+$('#closeModal').addEventListener('click', () => { hideModal(); });
+
+function showModal(){
+  $('#modal').style.display = 'block';
+}
+function hideModal(){
+  $('#modal').style.display = 'none';
+}
+
+/* -------------------------
+   Audio controls (play/pause and visual feedback)
+   ------------------------- */
+const bgm = document.getElementById('bgm');
+const playBtn = document.getElementById('playBtn');
+let musicPlaying = false;
+
+playBtn.addEventListener('click', toggleMusic);
+
+function toggleMusic(){
+  if(!musicPlaying){
+    bgm.play().catch(()=>{}); // may be blocked; safe catch
+    playBtn.textContent = 'Pause Music';
+    musicPlaying = true;
+  } else {
+    bgm.pause();
+    playBtn.textContent = 'Play Music';
+    musicPlaying = false;
+  }
+}
+
+/* try autoplay (may be blocked by browser) */
+bgm.volume = 0.55;
+bgm.play().then(()=>{ musicPlaying = true; playBtn.textContent='Pause Music' }).catch(()=>{ /* autoplay blocked */ });
+
+/* -------------------------
+   Fireworks (simple particle bursts)
+   ------------------------- */
+const canvas = document.getElementById('fw');
+const ctx = canvas.getContext('2d');
+let W = canvas.width = innerWidth;
+let H = canvas.height = innerHeight;
+
+window.addEventListener('resize', ()=>{ W = canvas.width = innerWidth; H = canvas.height = innerHeight; });
+
+let particles = [];
+let fireworksOn = true;
+document.getElementById('fireBtn').addEventListener('click', ()=>{
+  fireworksOn = !fireworksOn;
+  document.getElementById('fireBtn').textContent = fireworksOn ? 'Toggle Fireworks' : 'Fireworks Off';
+});
+
+function spawnFirework(){
+  const x = Math.random()*W;
+  const y = Math.random()*H*0.5;
+  const hueChoices = ['#ffd36b','#ff6b9a','#b593ff','#6bd3ff'];
+  for(let i=0;i<28;i++){
+    particles.push({
+      x, y,
+      vx: (Math.random()-0.5) * (Math.random()*6+3),
+      vy: (Math.random()-0.5) * (Math.random()*6+3),
+      life: Math.random()*50+40,
+      col: hueChoices[Math.floor(Math.random()*hueChoices.length)]
+    });
+  }
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  // semi-trail
+  ctx.fillStyle = 'rgba(4,4,10,0.25)';
+  ctx.fillRect(0,0,W,H);
+
+  for(let i = particles.length-1; i >= 0; i--){
+    const p = particles[i];
+    p.vy += 0.08; // gravity
+    p.x += p.vx;
+    p.y += p.vy;
+    p.life--;
+    ctx.globalAlpha = Math.max(0, p.life/80);
+    ctx.beginPath();
+    ctx.fillStyle = p.col;
+    ctx.arc(p.x, p.y, Math.max(0.8, p.life/12), 0, Math.PI*2);
+    ctx.fill();
+    if(p.life <= 0) particles.splice(i,1);
+  }
+
+  requestAnimationFrame(draw);
+}
+draw();
+setInterval(()=>{ if(fireworksOn) spawnFirework(); }, 500);
+
+/* -------------------------
+   Confetti (simple) 
+   ------------------------- */
+let confettiOn = false;
+document.getElementById('sparkleConfetti').addEventListener('click', ()=>{
+  confettiOn = true;
+  sparkConfetti(120);
+});
+
+function sparkConfetti(n){
+  const container = document.getElementById('confetti');
+  for(let i=0;i<n;i++){
+    const el = document.createElement('div');
+    el.style.position='absolute';
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.top = '-10vh';
+    el.style.width = Math.random()*10+6+'px';
+    el.style.height = Math.random()*10+6+'px';
+    el.style.borderRadius = (Math.random()>0.5? '50%':'2px');
+    el.style.background = ['#ffd36b','#ff6b9a','#6bd3ff','#c7b3ff'][Math.floor(Math.random()*4)];
+    el.style.opacity = 0.9;
+    el.style.transform = `rotate(${Math.random()*360}deg)`;
+    el.style.zIndex = 45;
+    container.appendChild(el);
+    // fall
+    const delay = Math.random()*2000;
+    setTimeout(()=>{
+      el.style.transition = `transform ${3+Math.random()*2}s linear, top ${3+Math.random()*2}s linear`;
+      el.style.top = 110 + Math.random()*120 + 'vh';
+      el.style.transform = `translateX(${Math.random()*200-100}px) rotate(${Math.random()*720}deg)`;
+    }, delay);
+    // remove
+    setTimeout(()=>el.remove(), 7000);
+  }
+}
+
+/* -------------------------
+   Butterflies spawn and animation with CSS transforms
+   ------------------------- */
+const container = document.getElementById('butterContainer');
+let butterflies = [];
+let butterfliesPaused = false;
+
+document.getElementById('toggleButterflies').addEventListener('click', ()=>{
+  butterfliesPaused = !butterfliesPaused;
+  document.getElementById('toggleButterflies').textContent = butterfliesPaused ? 'Resume Butterflies' : 'Pause Butterflies';
+  document.querySelectorAll('.butterfly').forEach(b => {
+    b.style.animationPlayState = butterfliesPaused ? 'paused' : 'running';
+  });
+});
+
+function makeButterfly(){
+  const b = create('div');
+  b.className = 'butterfly';
+  b.style.left = Math.random()*(innerWidth-80)+'px';
+  b.style.top = Math.random()*(innerHeight-120)+'px';
+  b.style.zIndex = 35+Math.floor(Math.random()*10);
+  // random scale & speed
+  const s = 0.7 + Math.random()*0.9;
+  b.style.transform = `scale(${s})`;
+  // insert SVG butterfly (cute pastel)
+  b.innerHTML = `
+  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g transform="translate(32 32)">
+      <path d="M-2-2c8-12 18-12 26-6c6 5 6 14 0 20c-7 7-20 8-26 0" fill="#ffb3d9" transform="translate(-26 -26)"/>
+      <path d="M2-2c-8-12-18-12-26-6c-6 5-6 14 0 20c7 7 20 8 26 0" fill="#b3e8ff" transform="translate(-26 -26)"/>
+      <circle cx="-6" cy="4" r="3" fill="#ffe09a"/>
+      <circle cx="10" cy="4" r="3" fill="#ffd0ff"/>
+    </g>
+  </svg>
+  `;
+  // random animation path using JS animation
+  container.appendChild(b);
+  butterflies.push(b);
+
+  // animate with JS using setInterval & CSS transforms for wobble
+  let t = 0;
+  const speed = 0.6 + Math.random()*1.2;
+  const amplitude = 40 + Math.random()*80;
+  const upDown = (Math.random()>0.5? -1:1);
+  const id = setInterval(()=>{
+    if(!document.body.contains(b)){ clearInterval(id); return; }
+    if(butterfliesPaused) return;
+    t += 0.02 * speed;
+    const x = parseFloat(b.style.left);
+    const y = parseFloat(b.style.top);
+    const nx = x + Math.cos(t)*1.6;
+    const ny = y + Math.sin(t*1.8)*0.8 * upDown;
+    b.style.left = (nx + Math.cos(t*2.3)*amplitude*0.002*speed) + 'px';
+    b.style.top = (ny + Math.sin(t*1.9)*amplitude*0.006*speed) + 'px';
+    b.style.transform = `scale(${(0.85 + 0.2*Math.sin(t*4))}) rotate(${Math.sin(t*3)*12}deg)`;
+    // occasionally drift
+    if(Math.random() < 0.008){
+      b.style.left = Math.random()*(innerWidth-80)+'px';
+      b.style.top = Math.random()*(innerHeight-120)+'px';
+    }
+  }, 16);
+
+  // auto-remove after long time
+  setTimeout(()=>{ if(b.parentElement) b.remove(); butterflies = butterflies.filter(x=>x!==b); }, 45000);
+}
+
+/* spawn initial butterflies */
+for(let i=0;i<8;i++) setTimeout(makeButterfly, i*400);
+
+/* keep spawning over time */
+setInterval(()=>{ if(butterflies.length < 12) makeButterfly(); }, 1800);
+
+/* -------------------------
+   Small accessibility: allow name change by double-click
+   ------------------------- */
+document.getElementById('birthdayName').addEventListener('dblclick', async function(){
+  const newName = prompt('Enter the birthday name:', this.textContent);
+  if(newName && newName.trim().length) this.textContent = newName.trim();
+});
+
+/* -------------------------
+   Clicking the cake toggles a mini celebration (sparkles + message)
+   ------------------------- */
+document.querySelector('.cake').addEventListener('click', ()=>{
+  sparkConfetti(36);
+  const saved = $('#mainMsg').innerHTML;
+  $('#mainMsg').innerHTML = '<strong>Make a wish! 🌠</strong><p style="margin-top:10px;">Click the message button to reveal a surprise note.</p>';
+  setTimeout(()=>$('#mainMsg').innerHTML = saved, 4500);
+});
+
+/* -------------------------
+   Accessibility: keyboard controls
+   ------------------------- */
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'm') toggleMusic();
+  if(e.key === 'f') { fireworksOn = !fireworksOn; }
+  if(e.key === 'b') { butterfliesPaused = !butterfliesPaused; document.getElementById('toggleButterflies').click(); }
+});
+
+/* -------------------------
+   Small friendly tip overlay (auto-hide)
+   ------------------------- */
+const tip = document.createElement('div');
+tip.textContent = 'Tip: Double-click the name to edit. Press "m" to toggle music.';
+tip.style.position='fixed'; tip.style.left='18px'; tip.style.bottom='18px';
+tip.style.padding='10px 14px'; tip.style.borderRadius='10px'; tip.style.background='rgba(255,255,255,0.03)';
+tip.style.color='rgba(255,255,255,0.9)'; tip.style.zIndex=80; tip.style.fontSize='13px';
+document.body.appendChild(tip);
+setTimeout(()=>tip.style.display='none', 9000);
+
+</script>
+</body>
+</html>
